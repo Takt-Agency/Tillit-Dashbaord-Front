@@ -1,0 +1,223 @@
+/* Detail pages: a loan, a user. */
+.titleRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.titleRow > span:last-child {
+  font-size: 0.85rem;
+}
+
+/* --- Amount of a loan --- */
+.amountRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.amountLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-ink-mute);
+}
+
+.amount {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.amountSide {
+  text-align: right;
+}
+
+/* the zero of the interest: the product's promise */
+.zero {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 12px;
+  border-radius: var(--radius-full);
+  background: var(--tone-green-bg);
+  color: var(--tone-green-fg);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.repaid {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  font-size: 0.92rem;
+  color: var(--color-ink-soft);
+}
+
+.repaid strong {
+  color: var(--color-ink);
+}
+
+/* --- People --- */
+.people {
+  display: grid;
+  gap: 10px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.person:hover {
+  border-color: var(--line-strong);
+  background: #faf8fe;
+}
+
+.personText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.personText small {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-mute);
+}
+
+.personText strong {
+  font-family: var(--font-heading);
+}
+
+.personText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  color: var(--color-ink-mute);
+}
+
+/* --- Timeline --- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.timeline li {
+  position: relative;
+}
+
+.timeline p {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.timeline time {
+  font-size: 0.82rem;
+  color: var(--color-ink-mute);
+}
+
+.eventDot {
+  position: absolute;
+  top: 4px;
+  left: -26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dot, var(--color-violet));
+  box-shadow: 0 0 0 3px var(--color-white);
+}
+
+.event-violet {
+  --dot: var(--color-violet);
+}
+.event-green {
+  --dot: var(--color-green);
+}
+.event-amber {
+  --dot: #d99a1e;
+}
+.event-coral {
+  --dot: #e2583e;
+}
+.event-neutral {
+  --dot: #a7a2bd;
+}
+
+/* --- User profile header --- */
+.profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* --- Where the loan stands: four steps --- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  padding-top: 12px;
+  border-top: 5px solid #ece7f6;
+  line-height: 1.4;
+  color: var(--color-ink-mute);
+}
+.step strong {
+  display: block;
+  font-family: var(--font-heading);
+}
+.step small {
+  font-size: 0.86rem;
+}
+.stepDone {
+  border-top-color: var(--color-violet);
+}
+.stepDone strong {
+  color: var(--color-ink);
+}
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

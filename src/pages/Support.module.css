@@ -1,0 +1,203 @@
+/* A mailbox: the requests on the left, the conversation on the right. */
+.box {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  overflow: hidden;
+  min-height: 560px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.list {
+  overflow: auto;
+  max-height: 760px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-right: 1px solid var(--line);
+}
+.item {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+}
+.item:hover {
+  background: #faf7ff;
+}
+.itemOn,
+.itemOn:hover {
+  background: var(--color-violet-light);
+}
+.itemTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.itemTop time {
+  flex-shrink: 0;
+  font-size: 0.84rem;
+  color: var(--color-ink-mute);
+}
+.item strong {
+  font-family: var(--font-heading);
+  line-height: 1.35;
+}
+.itemText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  color: var(--color-ink-soft);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.threadHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.threadHead h2 {
+  font-size: 1.25rem;
+}
+.threadHead p {
+  margin-top: 4px;
+  color: var(--color-ink-mute);
+}
+.threadHead a {
+  font-weight: 700;
+  color: var(--color-violet-deep);
+}
+.threadHead a:hover {
+  text-decoration: underline;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 16px;
+  margin: 0;
+  padding: 24px 26px;
+  list-style: none;
+}
+.message {
+  max-width: min(76%, 560px);
+}
+.bubble {
+  padding: 12px 18px;
+  border-radius: 6px 20px 20px 20px;
+  background: #f3effb;
+  white-space: pre-wrap;
+}
+.message small {
+  display: block;
+  margin: 5px 6px 0;
+  font-size: 0.84rem;
+  color: var(--color-ink-mute);
+}
+.mine {
+  align-self: flex-end;
+}
+.mine .bubble {
+  border-radius: 20px 6px 20px 20px;
+  background: var(--color-violet-deep);
+  color: var(--color-white);
+}
+.mine small {
+  text-align: right;
+}
+/* only the team sees a note: it does not look like a message */
+.note {
+  align-self: stretch;
+  max-width: none;
+}
+.note .bubble {
+  border-radius: 14px;
+  background: var(--tone-amber-bg);
+  color: #5f3f00;
+}
+
+.reply {
+  display: grid;
+  gap: 12px;
+  padding: 18px 26px 24px;
+  border-top: 1px solid var(--line);
+}
+.reply textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 18px;
+  resize: vertical;
+  outline: none;
+}
+.reply textarea:focus {
+  border-color: var(--color-violet);
+  box-shadow: 0 0 0 4px rgba(139, 99, 232, 0.15);
+}
+.replyNote textarea {
+  background: #fffaf0;
+}
+.replyFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back {
+  display: none;
+}
+.pick {
+  align-self: center;
+}
+
+@media (max-width: 1240px) {
+  .box {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+}
+/* one at a time: the list, or the open request */
+@media (max-width: 900px) {
+  .box {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .list {
+    max-height: none;
+    border-right: none;
+  }
+  .hasTicket .list,
+  .noTicket .thread {
+    display: none;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    font-family: var(--font-heading);
+  }
+  .messages,
+  .reply,
+  .threadHead {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .message {
+    max-width: 90%;
+  }
+}

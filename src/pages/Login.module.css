@@ -1,0 +1,187 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* --- The violet stage --- */
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 56px);
+  background:
+    radial-gradient(60% 55% at 72% 62%, rgba(186, 150, 255, 0.5), transparent 70%),
+    var(--stage);
+  color: var(--color-white);
+}
+
+.arches {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--arches);
+  background-size: 260px 260px;
+  opacity: 0.8;
+}
+
+.stageLogo {
+  align-self: flex-start;
+  width: auto;
+  height: 46px;
+}
+
+.stageText {
+  margin-top: clamp(40px, 8vh, 90px);
+  max-width: 520px;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffc2a8;
+}
+
+.stageTitle {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.stageTitle span {
+  color: #ffc2a8;
+}
+
+.mascot {
+  align-self: center;
+  width: min(62%, 380px);
+  margin-top: auto;
+  filter: drop-shadow(0 30px 36px rgba(25, 8, 90, 0.4));
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+
+.sticker {
+  position: absolute;
+  right: clamp(24px, 6vw, 80px);
+  bottom: clamp(80px, 22vh, 200px);
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-violet-deep);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  box-shadow: 0 16px 30px rgba(25, 8, 90, 0.3);
+  transform: rotate(6deg);
+}
+
+/* --- The form --- */
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 64px) 20px;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 400px);
+}
+
+.formLogo {
+  display: none;
+  justify-self: start;
+  width: auto;
+  height: 40px;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-top: -8px;
+  margin-bottom: 8px;
+  color: var(--color-ink-soft);
+}
+
+.label {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.label input {
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--line-strong);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.label input:focus {
+  outline: none;
+  border-color: var(--color-violet);
+  box-shadow: 0 0 0 4px rgba(139, 99, 232, 0.15);
+}
+
+.label input[aria-invalid='true'] {
+  border-color: #e2583e;
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--tone-coral-bg);
+  color: var(--tone-coral-fg);
+  font-weight: 600;
+}
+
+.submit {
+  min-height: 52px;
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+.demo {
+  font-size: 0.84rem;
+  color: var(--color-ink-mute);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    display: none;
+  }
+
+  .formLogo {
+    display: block;
+  }
+}

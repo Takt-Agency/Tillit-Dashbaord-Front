@@ -1,0 +1,224 @@
+/* Data tables: thin lines, a soft hover, the whole row leads to the detail. */
+.wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  font-size: 0.93rem;
+  transition: opacity 0.15s ease;
+}
+
+.loading {
+  opacity: 0.55;
+}
+
+.table th {
+  padding: 14px 14px 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--color-ink-mute);
+}
+
+.table td {
+  padding: 13px 14px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 24px;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 24px;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -6px -8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+}
+.sort svg {
+  opacity: 0.55;
+}
+.sort:hover,
+.sortOn {
+  color: var(--color-violet-deep);
+}
+.sortOn svg,
+.sort:hover svg {
+  opacity: 1;
+}
+
+.row {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.row:hover,
+.row:focus-within {
+  background: #faf7ff;
+}
+
+.right {
+  text-align: right !important;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.muted,
+.dash {
+  color: var(--color-ink-mute);
+}
+
+.strong {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* a person: avatar, name, then e-mail underneath */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.two {
+  display: inline-grid;
+  min-width: 0;
+  line-height: 1.4;
+  text-align: inherit;
+}
+
+.twoTop {
+  font-weight: 600;
+}
+
+.twoTop a {
+  font-weight: 700;
+}
+.twoTop a:hover {
+  color: var(--color-violet-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.twoSub {
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  color: var(--color-ink-mute);
+}
+
+.progressCell {
+  display: grid;
+  gap: 6px;
+  width: 140px;
+  font-size: 0.84rem;
+  color: var(--color-ink-mute);
+}
+
+.checkbox {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-violet-deep);
+  cursor: pointer;
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* the line above a table: search and filters on the left, actions on the right */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbarEnd {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* --- Small screens: one card per line --- */
+@media (max-width: 720px) {
+  .table {
+    display: block;
+    min-width: 0;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tbody {
+    display: block;
+  }
+  .table tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px 18px;
+    border-top: 1px solid var(--line);
+  }
+  .table tr:first-child {
+    border-top: none;
+  }
+  .table td,
+  .table td:first-child,
+  .table td:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0;
+    border: none;
+    text-align: right;
+  }
+  .table td:first-child {
+    justify-content: flex-start;
+    margin-bottom: 4px;
+    text-align: left;
+  }
+  .table td:not(:first-child)[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.86rem;
+    color: var(--color-ink-mute);
+  }
+  /* nothing to say: the line is left out */
+  .table td:has(> .dash) {
+    display: none;
+  }
+  .rowActions {
+    margin-left: auto;
+  }
+  .toolbarEnd {
+    margin-left: 0;
+  }
+}

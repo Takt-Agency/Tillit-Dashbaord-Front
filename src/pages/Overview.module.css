@@ -1,0 +1,217 @@
+/* --- Today: the only large violet surface of the dashboard --- */
+.today {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 26px 24px;
+  overflow: hidden;
+  padding: 30px 32px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--stage);
+  color: var(--color-white);
+  box-shadow: 0 24px 60px rgba(91, 53, 213, 0.22);
+}
+.today :focus-visible {
+  outline-color: var(--color-white);
+}
+
+.arches {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--arches);
+  background-size: 260px 260px;
+}
+
+.todayTitle {
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  letter-spacing: -0.02em;
+}
+.todayTitle em {
+  font-style: normal;
+  color: #ffd3c0;
+}
+.todayText {
+  margin-top: 8px;
+  max-width: 56ch;
+  font-size: 1.05rem;
+}
+
+.mascot {
+  align-self: end;
+  width: auto;
+  height: 150px;
+  margin: -14px 10px -26px 0;
+}
+
+.tasks {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 14px;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.task:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(25, 8, 90, 0.3);
+}
+.task svg {
+  color: var(--color-violet-deep);
+}
+.taskCount {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+}
+.taskText {
+  display: grid;
+  line-height: 1.35;
+}
+.taskText strong {
+  font-family: var(--font-heading);
+}
+.taskText small {
+  font-size: 0.86rem;
+  color: var(--color-ink-mute);
+}
+/* nothing to do here: the tile steps back */
+.taskDone {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.sectionHead h2 {
+  font-size: 1.35rem;
+}
+.sectionHead p {
+  color: var(--color-ink-mute);
+}
+
+/* --- Where the loans stand --- */
+.status {
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.statusRow {
+  display: grid;
+  grid-template-columns: 134px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -10px;
+  padding: 5px 10px;
+  border-radius: 12px;
+}
+.statusRow:hover {
+  background: #faf7ff;
+}
+.statusRow > strong {
+  text-align: right;
+  font-family: var(--font-heading);
+}
+.statusBar {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: #f1ecfa;
+}
+.statusBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-violet);
+}
+
+.days {
+  display: grid;
+  justify-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  padding: 6px 0;
+  border-radius: 14px;
+  background: var(--tone-coral-bg);
+  color: var(--tone-coral-fg);
+  line-height: 1.15;
+}
+.days strong {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+.days small {
+  font-size: 0.8rem;
+}
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--color-violet-light);
+  color: var(--color-violet-deep);
+}
+.kind-repayment {
+  background: var(--tone-green-bg);
+  color: var(--tone-green-fg);
+}
+.kind-ticket {
+  background: var(--tone-amber-bg);
+  color: var(--tone-amber-fg);
+}
+
+.amount {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+@media (max-width: 1240px) {
+  .tasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .today {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px 18px;
+    border-radius: 26px;
+  }
+  .mascot {
+    display: none;
+  }
+  .tasks {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .task {
+    padding: 12px 16px;
+  }
+}

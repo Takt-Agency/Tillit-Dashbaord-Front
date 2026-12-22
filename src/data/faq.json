@@ -1,0 +1,30 @@
+[
+  {
+    "question": "Pourquoi utiliser tillit plutôt que WhatsApp, une note dans ton téléphone ou un accord verbal ?",
+    "answer": "Vous pouvez en parler où vous voulez. Dans tillit, vous validez ensemble le montant et les dates, puis chacun retrouve les remboursements déclarés et ceux qui ont été confirmés."
+  },
+  {
+    "question": "Qui peut proposer le prêt ?",
+    "answer": "La personne qui prête ou celle qui emprunte peut lancer la proposition. L’autre peut l’accepter, proposer un changement ou la refuser."
+  },
+  {
+    "question": "Combien coûte tillit ?",
+    "answer": "tillit est gratuit, sans frais ni abonnement."
+  },
+  {
+    "question": "Quel montant peut-on organiser avec tillit ?",
+    "answer": "tillit est prévu pour les prêts entre proches jusqu’à 1 500 €."
+  },
+  {
+    "question": "Comment noter un remboursement en espèces ?",
+    "answer": "Si ton proche te rembourse en espèces, tu peux enregistrer directement la somme que tu as reçue dans tillit. Ton proche n’a pas besoin de déclarer ce versement à son tour."
+  },
+  {
+    "question": "Et si mon proche ne me rembourse pas ?",
+    "answer": "tillit ne peut pas forcer un remboursement. L’app garde la trace du montant, des dates et des remboursements déclarés ou confirmés."
+  },
+  {
+    "question": "J’ai déjà prêté de l’argent sans rien écrire. Est-ce trop tard ?",
+    "answer": "Non, vous pouvez partir du montant qu’il reste à rembourser. Si tu as prêté 1 500 € et qu’il reste 1 200 €, vous pouvez renseigner ces 1 200 € et garder les dates prévues ou en fixer ensemble."
+  }
+]
